@@ -1,8 +1,8 @@
 # Daddy — Boss 2 runtime V5
 
 Nguồn người dùng gửi nằm nguyên trong `source/`. Đóng gói bằng
-`python tools/PrepareDaddyBoss.py`, không cần công cụ tạo ảnh. Runtime ở
-`assets/bosses/the_void_core/v5/`; ID chapter, tên HUD và tiến trình vẫn dùng
+`python tools/asset-pipeline/PrepareDaddyBoss.py`, không cần công cụ tạo ảnh. Runtime ở
+`assets/bosses/the_void_core/v5/`; ID chapter, tên boss trong game và tiến trình vẫn dùng
 The Void Core. Boss đã đổi từ lõi bay thành quái đi trên mặt đất.
 
 ## Nguồn và mapping

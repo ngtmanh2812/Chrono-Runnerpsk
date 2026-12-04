@@ -4809,7 +4809,7 @@
       "seconds_per_frame": 0.05,
       "frame_metadata": [
         {
-          "source_file": "assets/players/ronaldo/v3/light_2_1.png",
+          "source_file": "art/animations/v4/base/ronaldo/light_2_1.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -4842,7 +4842,7 @@
           "sha256": "a38093948efe35a3cd76b54b2598d53843e9e7ccc14ff4dac3dd940958a477f6"
         },
         {
-          "source_file": "assets/players/ronaldo/v3/light_2_2.png",
+          "source_file": "art/animations/v4/base/ronaldo/light_2_2.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -4875,7 +4875,7 @@
           "sha256": "c3e12029540d31f8cca8e4992675edc6f6f6621335d77b543560012b41a83606"
         },
         {
-          "source_file": "assets/players/ronaldo/v3/light_2_3.png",
+          "source_file": "art/animations/v4/base/ronaldo/light_2_3.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -4908,7 +4908,7 @@
           "sha256": "6f994f931d6a839ecbcd9c0b8e55f9b7deb34da4cc54d098dc1df51caa5a3fdb"
         },
         {
-          "source_file": "assets/players/ronaldo/v3/light_2_4.png",
+          "source_file": "art/animations/v4/base/ronaldo/light_2_4.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -4941,7 +4941,7 @@
           "sha256": "026e9b32eb917a5ca1a94b2e400d55792d5307f8710b6189ad17cd41500de285"
         },
         {
-          "source_file": "assets/players/ronaldo/v3/light_2_5.png",
+          "source_file": "art/animations/v4/base/ronaldo/light_2_5.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -4974,7 +4974,7 @@
           "sha256": "25b903f36b1dd11afd284d8c70725db32b3696d4061dd630652b6197505bef08"
         },
         {
-          "source_file": "assets/players/ronaldo/v3/light_2_6.png",
+          "source_file": "art/animations/v4/base/ronaldo/light_2_6.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -5016,7 +5016,7 @@
       "seconds_per_frame": 0.05,
       "frame_metadata": [
         {
-          "source_file": "assets/players/ronaldo/v3/light_3_1.png",
+          "source_file": "art/animations/v4/base/ronaldo/light_3_1.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -5049,7 +5049,7 @@
           "sha256": "a0ac8970932fb5d0dabaf0e4204626a6e04eafd652de277b111e45081fc34e79"
         },
         {
-          "source_file": "assets/players/ronaldo/v3/light_3_2.png",
+          "source_file": "art/animations/v4/base/ronaldo/light_3_2.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -5082,7 +5082,7 @@
           "sha256": "808270a5e82e3bc9964228313811ed29afb5a349c3493f9473266b5001f24658"
         },
         {
-          "source_file": "assets/players/ronaldo/v3/light_3_3.png",
+          "source_file": "art/animations/v4/base/ronaldo/light_3_3.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -5115,7 +5115,7 @@
           "sha256": "8888f36429e2c866590fff8d5236b8f85b2414b384ef2a68e7d07e780e13a9fe"
         },
         {
-          "source_file": "assets/players/ronaldo/v3/light_3_4.png",
+          "source_file": "art/animations/v4/base/ronaldo/light_3_4.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -5148,7 +5148,7 @@
           "sha256": "80419cc52e2c261bf157d5b634b0b04f0d28f4987935725c11c6016072f37d8c"
         },
         {
-          "source_file": "assets/players/ronaldo/v3/light_3_5.png",
+          "source_file": "art/animations/v4/base/ronaldo/light_3_5.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -5181,7 +5181,7 @@
           "sha256": "9b39149c331b0eee56e11e6845d7a0a4201052c032d31dc3549d2ef6803270a1"
         },
         {
-          "source_file": "assets/players/ronaldo/v3/light_3_6.png",
+          "source_file": "art/animations/v4/base/ronaldo/light_3_6.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [

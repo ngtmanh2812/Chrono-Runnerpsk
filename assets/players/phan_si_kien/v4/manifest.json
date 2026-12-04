@@ -5067,7 +5067,7 @@
       "seconds_per_frame": 0.07222222,
       "frame_metadata": [
         {
-          "source_file": "assets/players/phan_si_kien/v3/light_2_1.png",
+          "source_file": "art/animations/v4/base/phan_si_kien/light_2_1.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -5100,7 +5100,7 @@
           "sha256": "c188285c8b26fd7f9ac260e15dc0e8fdab69d48fd4e0d9ec7e3fb4e571b2c306"
         },
         {
-          "source_file": "assets/players/phan_si_kien/v3/light_2_2.png",
+          "source_file": "art/animations/v4/base/phan_si_kien/light_2_2.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -5133,7 +5133,7 @@
           "sha256": "af5e9c7ac539bbd0d96e296f6db1169642df0e9909bb2bd862c6a50960e86eb7"
         },
         {
-          "source_file": "assets/players/phan_si_kien/v3/light_2_3.png",
+          "source_file": "art/animations/v4/base/phan_si_kien/light_2_3.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -5166,7 +5166,7 @@
           "sha256": "b9c396c3ecc33bf25811e862cc686fa501143a7ce9d1dfd17a33f91564f1f156"
         },
         {
-          "source_file": "assets/players/phan_si_kien/v3/light_2_4.png",
+          "source_file": "art/animations/v4/base/phan_si_kien/light_2_4.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -5199,7 +5199,7 @@
           "sha256": "0f75c3ccd4a9d7e240d52b1b93f31db074cbdd8766737ecd04d90866036c5e09"
         },
         {
-          "source_file": "assets/players/phan_si_kien/v3/light_2_5.png",
+          "source_file": "art/animations/v4/base/phan_si_kien/light_2_5.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -5232,7 +5232,7 @@
           "sha256": "63366335462053ddb28d685795837ef431b77cff39b73470201e3c74941aa126"
         },
         {
-          "source_file": "assets/players/phan_si_kien/v3/light_2_6.png",
+          "source_file": "art/animations/v4/base/phan_si_kien/light_2_6.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -5274,7 +5274,7 @@
       "seconds_per_frame": 0.07222222,
       "frame_metadata": [
         {
-          "source_file": "assets/players/phan_si_kien/v3/light_3_1.png",
+          "source_file": "art/animations/v4/base/phan_si_kien/light_3_1.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -5307,7 +5307,7 @@
           "sha256": "4492ff1aa246e56f888a2e5016c55cf18afeea0e8bb90f6b6f4ccb44b9e87f3e"
         },
         {
-          "source_file": "assets/players/phan_si_kien/v3/light_3_2.png",
+          "source_file": "art/animations/v4/base/phan_si_kien/light_3_2.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -5340,7 +5340,7 @@
           "sha256": "6d9114ab30ba877630c55cec86c4630b171ff416831d38c01233cdcbf23f86c3"
         },
         {
-          "source_file": "assets/players/phan_si_kien/v3/light_3_3.png",
+          "source_file": "art/animations/v4/base/phan_si_kien/light_3_3.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -5373,7 +5373,7 @@
           "sha256": "81dbddaf5804ae9853b4b4ae62028949601dbf6ac8e1a1668d996a88636ae6f2"
         },
         {
-          "source_file": "assets/players/phan_si_kien/v3/light_3_4.png",
+          "source_file": "art/animations/v4/base/phan_si_kien/light_3_4.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -5406,7 +5406,7 @@
           "sha256": "14c650f96a436c7f0d1441ee285ebbb0316a0abecca0781e83a1bc77023ffa98"
         },
         {
-          "source_file": "assets/players/phan_si_kien/v3/light_3_5.png",
+          "source_file": "art/animations/v4/base/phan_si_kien/light_3_5.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [
@@ -5439,7 +5439,7 @@
           "sha256": "20ac7db3d778cbc374d60e9ddd87ded136537eb027088e7c3974af2bcce45ed5"
         },
         {
-          "source_file": "assets/players/phan_si_kien/v3/light_3_6.png",
+          "source_file": "art/animations/v4/base/phan_si_kien/light_3_6.png",
           "source_kind": "retained-distinct-v3",
           "scale": 1,
           "source_root": [

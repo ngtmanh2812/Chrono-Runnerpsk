@@ -1,16 +1,21 @@
 @echo off
 setlocal
+pushd "%~dp0"
+if errorlevel 1 exit /b 1
+
 if not exist out mkdir out
 setlocal EnableDelayedExpansion
-(for /f "delims=" %%f in ('dir /s /b src\*.java') do (
-    set "source=%%f"
-    set "source=!source:\=/!"
-    echo "!source!"
-)) > sources.txt
+(for /r src %%F in (*.java) do (
+    set "source=%%~fF"
+    echo "!source:\=/!"
+)) > "out\sources.txt"
 endlocal
-javac -encoding UTF-8 -d out @sources.txt
-if errorlevel 1 (
+
+javac -encoding UTF-8 -d out "@out/sources.txt"
+set "buildExit=%errorlevel%"
+popd
+if not "%buildExit%"=="0" (
     echo BUILD FAILED
-    exit /b 1
+    exit /b %buildExit%
 )
 echo BUILD OK

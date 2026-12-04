@@ -26,8 +26,8 @@ tế ở `metadata/`, provenance từng frame ở manifest runtime.
 Đóng gói lại từ thư mục gốc:
 
 ```powershell
-python tools/PrepareSwordFX.py
-python tools/PreparePhanSwordEffects.py
+python tools/asset-pipeline/PrepareSwordFX.py
+python tools/asset-pipeline/PreparePhanSwordEffects.py
 ```
 
 Các tool chỉ chuẩn hóa kỹ thuật: đo khoảng trống, cắt, lọc alpha ở ngưỡng 128,
@@ -37,6 +37,6 @@ tính. Alpha runtime là 0/255 thật, không có nền caro hoặc nhãn.
 
 `PrepareV4Runtime.py` tự áp lại override pose kiếm sau khi xây bank Phan, để
 đóng gói lại V4 không đưa các chiêu về hình cũ. Game Java không cần Python.
-`pose-preview.png` và `fx-preview.png` chỉ dùng rà hình, không vào gameplay.
+`out/art/` chứa ảnh pose và hiệu ứng do công cụ xuất để rà hình.
 
-Chi tiết gameplay và kiểm thử: `docs/phan-sword-skills.md` ở thư mục gốc dự án.
+Xem [hướng dẫn kiểm thử](../../../tools/README.md) để chạy `PhanSwordSkillsCheck`.

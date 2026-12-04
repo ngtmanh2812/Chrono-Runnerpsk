@@ -28,5 +28,6 @@ Thumbs.db
 # Generated development diagnostics
 __pycache__/
 *.pyc
-tools/out/
-tools/dump.txt
+
+# Older builds placed the javac argument file in the repository root
+/sources.txt

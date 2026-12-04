@@ -1,7 +1,7 @@
 # PhyschoBoss — Boss 1 runtime V5
 
 Nguồn người dùng cung cấp từ PhyschoBoss được giữ nguyên trong `source/`.
-`tools/PreparePhyschoBoss.py` đóng gói vào `assets/bosses/the_time_guardian/v5/`.
+`tools/asset-pipeline/PreparePhyschoBoss.py` đóng gói vào `assets/bosses/the_time_guardian/v5/`.
 Game chọn V5 tự động; không dùng lại hình Guardian cũ. Bộ này có 22 clip/alias
 runtime, frame 256×256, pivot chân (128,232), render scale 2. Các strip nguồn
 thực tế rộng 128, mỗi frame cao 140: Idle 6, Walk 13, Dash 8, Barrelroll 8,
