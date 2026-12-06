@@ -2,6 +2,7 @@ package chronorunner.ui;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
+<<<<<<< HEAD
 import java.awt.GradientPaint;
 import java.awt.Graphics2D;
 import java.awt.LinearGradientPaint;
@@ -14,6 +15,15 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
+=======
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.event.KeyEvent;
+import java.awt.geom.Path2D;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+>>>>>>> 3ac620c9abf4ba3134a3c68f8d5c7699b373200f
 
 import javax.imageio.ImageIO;
 
@@ -21,6 +31,7 @@ import chronorunner.core.Game;
 import chronorunner.core.GameState;
 import chronorunner.core.InputHandler;
 import chronorunner.core.Screen;
+<<<<<<< HEAD
 import chronorunner.world.TileType;
 
 /** Golden-hour JRPG chapter selection screen using live arena previews. */
@@ -49,10 +60,25 @@ public class LevelSelectScreen extends Screen {
 
     private final BufferedImage backdrop;
     private final BufferedImage[] previews = new BufferedImage[2];
+=======
+
+/** Two-chapter selection screen matching the supplied chapter-select artwork. */
+public class LevelSelectScreen extends Screen {
+
+    private static final String ART_PATH = "assets/ui/chapter_select.png";
+    private static final int ART_W = 1585;
+    private static final int ART_H = 992;
+    private static final int[][] CARD_BOUNDS = {{179, 294, 545, 500}, {760, 294, 562, 500}};
+    private static final Color CYAN = new Color(21, 222, 255);
+    private static final Color DIM_CYAN = new Color(30, 126, 172);
+
+    private final BufferedImage artwork;
+>>>>>>> 3ac620c9abf4ba3134a3c68f8d5c7699b373200f
     private int selected;
 
     public LevelSelectScreen(Game game) {
         super(game);
+<<<<<<< HEAD
         backdrop = loadImage(BACKDROP_PATH);
         previews[0] = loadImage(PREVIEW_PATHS[0]);
         previews[1] = loadImage(PREVIEW_PATHS[1]);
@@ -60,11 +86,22 @@ public class LevelSelectScreen extends Screen {
 
     private BufferedImage loadImage(String path) {
         File file = new File(path);
+=======
+        artwork = loadArtwork();
+    }
+
+    private BufferedImage loadArtwork() {
+        File file = new File(ART_PATH);
+>>>>>>> 3ac620c9abf4ba3134a3c68f8d5c7699b373200f
         if (!file.isFile()) return null;
         try {
             return ImageIO.read(file);
         } catch (IOException e) {
+<<<<<<< HEAD
             return null;
+=======
+            throw new IllegalStateException("Cannot read chapter selection artwork: " + file, e);
+>>>>>>> 3ac620c9abf4ba3134a3c68f8d5c7699b373200f
         }
     }
 
@@ -94,6 +131,7 @@ public class LevelSelectScreen extends Screen {
     }
 
     @Override
+<<<<<<< HEAD
     public void render(Graphics2D target) {
         Graphics2D g = (Graphics2D) target.create();
         drawBackdrop(g);
@@ -280,5 +318,84 @@ public class LevelSelectScreen extends Screen {
         }
         UiKit.pixelCentered(g, "A / D HOẶC TRÁI / PHẢI: CHỌN CHƯƠNG    •    ENTER: VÀO MÀN    •    ESC: QUAY LẠI",
                 2, TEXT_SOFT, cx, 688, 1);
+=======
+    public void render(Graphics2D g) {
+        int imageW = artwork == null ? ART_W : artwork.getWidth();
+        int imageH = artwork == null ? ART_H : artwork.getHeight();
+        double scale = Math.min(Game.WIDTH / (double) imageW, Game.HEIGHT / (double) imageH);
+        int drawW = (int) Math.round(imageW * scale);
+        int drawH = (int) Math.round(imageH * scale);
+        int offsetX = (Game.WIDTH - drawW) / 2;
+        int offsetY = (Game.HEIGHT - drawH) / 2;
+
+        if (artwork == null) {
+            UiKit.arcadeBackground(g);
+        } else {
+            Object old = g.getRenderingHint(RenderingHints.KEY_INTERPOLATION);
+            g.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+                    RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
+            g.drawImage(artwork, offsetX, offsetY, drawW, drawH, null);
+            if (old != null) g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, old);
+        }
+
+        Graphics2D overlay = (Graphics2D) g.create();
+        overlay.translate(offsetX, offsetY);
+        overlay.scale(scale, scale);
+        drawCardFocus(overlay, 0, selected == 0);
+        drawCardFocus(overlay, 1, selected == 1);
+        drawLiveStatus(overlay);
+        overlay.dispose();
+
+        if (selected == 1 && !game.getProgress().isUnlocked(2)) {
+            UiKit.arcade(g, "CHƯƠNG TƯƠNG LAI SẼ MỞ SAU KHI HOÀN THÀNH QUÁ KHỨ",
+                    UiKit.ARC_SMALL_SCALE, UiKit.ARC_DIM, Game.WIDTH / 2, Game.HEIGHT - 18, 2);
+        }
+    }
+
+    private void drawCardFocus(Graphics2D g, int card, boolean focused) {
+        int[] b = CARD_BOUNDS[card];
+        int x = b[0], y = b[1], w = b[2], h = b[3];
+        Path2D frame = new Path2D.Double();
+        frame.moveTo(x + 28, y);
+        frame.lineTo(x + w - 22, y);
+        frame.lineTo(x + w, y + 28);
+        frame.lineTo(x + w, y + h - 26);
+        frame.lineTo(x + w - 26, y + h);
+        frame.lineTo(x + 25, y + h);
+        frame.lineTo(x, y + h - 25);
+        frame.lineTo(x, y + 25);
+        frame.closePath();
+
+        // The reference artwork has the Past card pre-highlighted; repaint that
+        // edge when focus moves so only the active card carries the bright glow.
+        if (!focused && card == 0) {
+            g.setColor(new Color(1, 14, 38, 235));
+            g.setStroke(new BasicStroke(13f));
+            g.draw(frame);
+        }
+        g.setColor(focused ? CYAN : DIM_CYAN);
+        g.setStroke(new BasicStroke(focused ? 7f : 3f));
+        g.draw(frame);
+        g.setStroke(new BasicStroke(1f));
+    }
+
+    private void drawLiveStatus(Graphics2D g) {
+        // Replace the baked-in progress/lock labels with values from this save.
+        drawStatusPill(g, 575, 700, 120, 56,
+                game.getProgress().isUnlocked(2) ? "ĐÃ XONG" : "SẴN SÀNG");
+        if (game.getProgress().isUnlocked(2)) {
+            drawStatusPill(g, 1107, 700, 184, 56, "MỞ KHÓA");
+        }
+    }
+
+    private void drawStatusPill(Graphics2D g, int x, int y, int w, int h, String text) {
+        g.setColor(new Color(1, 15, 39, 245));
+        g.fillRoundRect(x, y, w, h, 15, 15);
+        g.setColor(DIM_CYAN);
+        g.setStroke(new BasicStroke(2f));
+        g.drawRoundRect(x, y, w, h, 15, 15);
+        UiKit.arcade(g, text, UiKit.ARC_SMALL_SCALE, CYAN, x + w / 2, y + h / 2 + 5, 2);
+        g.setStroke(new BasicStroke(1f));
+>>>>>>> 3ac620c9abf4ba3134a3c68f8d5c7699b373200f
     }
 }

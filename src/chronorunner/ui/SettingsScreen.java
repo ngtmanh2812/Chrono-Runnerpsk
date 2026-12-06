@@ -1,5 +1,6 @@
 package chronorunner.ui;
 
+<<<<<<< HEAD
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.GradientPaint;
@@ -11,11 +12,16 @@ import java.io.File;
 import java.io.IOException;
 
 import javax.imageio.ImageIO;
+=======
+import java.awt.Color;
+import java.awt.Graphics2D;
+>>>>>>> 3ac620c9abf4ba3134a3c68f8d5c7699b373200f
 
 import chronorunner.core.Game;
 import chronorunner.core.GameState;
 import chronorunner.core.Screen;
 
+<<<<<<< HEAD
 /** Settings screen styled in the golden-hour JRPG aesthetic. */
 public class SettingsScreen extends Screen {
 
@@ -26,10 +32,16 @@ public class SettingsScreen extends Screen {
     private static final Color TEXT_SOFT = new Color(216, 198, 174);
 
     private final BufferedImage backdrop;
+=======
+/** Minimal options screen. */
+public class SettingsScreen extends Screen {
+
+>>>>>>> 3ac620c9abf4ba3134a3c68f8d5c7699b373200f
     private final Menu menu = new Menu("RUNG MÀN HÌNH", "QUAY LẠI");
 
     public SettingsScreen(Game game) {
         super(game);
+<<<<<<< HEAD
         backdrop = loadBackdrop();
     }
 
@@ -41,6 +53,8 @@ public class SettingsScreen extends Screen {
         } catch (IOException e) {
             return null;
         }
+=======
+>>>>>>> 3ac620c9abf4ba3134a3c68f8d5c7699b373200f
     }
 
     @Override
@@ -60,6 +74,7 @@ public class SettingsScreen extends Screen {
     }
 
     @Override
+<<<<<<< HEAD
     public void render(Graphics2D target) {
         Graphics2D g = (Graphics2D) target.create();
         drawBackdrop(g);
@@ -112,5 +127,20 @@ public class SettingsScreen extends Screen {
                 0, Game.HEIGHT, new Color(20, 12, 10, 205)));
         g.fillRect(0, 0, Game.WIDTH, Game.HEIGHT);
         g.setPaint(old);
+=======
+    public void render(Graphics2D g) {
+        UiKit.background(g, UiKit.BG_TOP, UiKit.BG_BOTTOM);
+        UiKit.centered(g, "CÀI ĐẶT", UiKit.H1, UiKit.ACCENT, Game.WIDTH / 2, 180);
+        menu.render(g, Game.WIDTH / 2, 320, 64);
+
+        boolean on = game.getProgress().isScreenShake();
+        g.setFont(UiKit.H2);
+        g.setColor(on ? UiKit.OK : UiKit.WARN);
+        String value = on ? "BẬT" : "TẮT";
+        g.drawString(value, Game.WIDTH / 2 + 150, 320);
+
+        UiKit.centered(g, "Rung màn hình giúp combat có phản hồi rõ hơn khi trúng đòn.",
+                UiKit.SMALL, UiKit.MUTED, Game.WIDTH / 2, 470);
+>>>>>>> 3ac620c9abf4ba3134a3c68f8d5c7699b373200f
     }
 }
