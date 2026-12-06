@@ -17,7 +17,8 @@ Cần **JDK 17 trở lên**, với `java` và `javac` có trong `PATH`. Game dù
 
 - Ở menu chính, chọn **Chơi**, dùng **Trái/Phải** để chuyển giữa **1P** và **2P**, rồi nhấn **Enter**. Trong 2P, hai người phối hợp đánh boss.
 - Ở màn chọn nhân vật, P1 dùng **A/D**, **J** để chốt và **K** để chọn lại. P2 dùng **Trái/Phải**, **Numpad 1** để chốt và **Numpad 2** để chọn lại. Khi cả hai lượt chọn cần thiết đã chốt, nhấn **Enter** để sang chọn chương.
-- **Tiếp tục** ở menu mở màn chọn chương tại chương cao nhất đã mở. **Hướng dẫn chơi** có phần phím, combo và mục tiêu. **Cài đặt** cho phép bật hoặc tắt rung màn hình.
+- **Tiếp tục** ở menu mở màn chọn chương tại chương cao nhất đã mở. **Hướng dẫn chơi** có phần phím, combo và mục tiêu.
+- **Cốt truyện** mở bản đồ toàn màn. Bấm **PSK**, **GOAT** hoặc **Refund Gaming** để xem hồ sơ Phan Sĩ Kiên, Ronaldo hoặc Độ Mixi. Chọn **Ga Trung Chuyển** hoặc **Vết Nứt Thời Gian** để đọc câu chuyện của địa điểm. Cũng có thể dùng **←/→** hoặc **A/D** để chọn và **Enter** hoặc **Space** để mở. Nút **Bản đồ** quay lại bản đồ. **Esc** quay lại từng màn.
 
 | Hành động | P1 | P2 |
 | --- | --- | --- |
@@ -63,7 +64,7 @@ Chrono Runner/
 │   ├── bosses/            Sprite và metadata hai boss đang dùng
 │   ├── effects/           Sprite hiệu ứng
 │   ├── players/           Sprite nhân vật và bộ dự phòng chung
-│   └── ui/                Ảnh menu, chọn chương và thanh máu boss
+│   └── ui/                Ảnh menu, chọn chương, cốt truyện và thanh máu boss
 ├── art/                   Ảnh nguồn, dữ liệu cắt sprite và đầu vào đóng gói
 ├── tools/
 │   ├── asset-pipeline/    Công cụ xử lý ảnh, dựng frame

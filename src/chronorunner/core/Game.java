@@ -13,7 +13,7 @@ import chronorunner.ui.LevelSelectScreen;
 import chronorunner.ui.MainMenuScreen;
 import chronorunner.ui.PauseScreen;
 import chronorunner.ui.PlayScreen;
-import chronorunner.ui.SettingsScreen;
+import chronorunner.ui.StoryMapScreen;
 import chronorunner.ui.VictoryScreen;
 import chronorunner.util.Progress;
 import chronorunner.util.SaveManager;
@@ -49,7 +49,7 @@ public class Game {
         screens.put(GameState.MAIN_MENU, new MainMenuScreen(this));
         screens.put(GameState.HOW_TO_PLAY, new HowToPlayScreen(this));
         screens.put(GameState.LEVEL_SELECT, new LevelSelectScreen(this));
-        screens.put(GameState.SETTINGS, new SettingsScreen(this));
+        screens.put(GameState.STORY, new StoryMapScreen(this));
         screens.put(GameState.CHARACTER_SELECT, new CharacterSelectScreen(this));
         screens.put(GameState.PLAYING, new PlayScreen(this));
         screens.put(GameState.PAUSED, new PauseScreen(this));

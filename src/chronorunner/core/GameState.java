@@ -5,7 +5,7 @@ public enum GameState {
     MAIN_MENU,
     HOW_TO_PLAY,
     LEVEL_SELECT,
-    SETTINGS,
+    STORY,
     CHARACTER_SELECT,
     PLAYING,
     PAUSED,

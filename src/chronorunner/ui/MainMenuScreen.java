@@ -32,7 +32,7 @@ public class MainMenuScreen extends Screen {
     private static final String UI_FONT_PATH = "assets/fonts/combat_ui.ttf";
 
     private static final String[] OPTIONS = {
-            "CHƠI", "TIẾP TỤC", "CÀI ĐẶT", "HƯỚNG DẪN CHƠI", "THOÁT"
+            "CHƠI", "TIẾP TỤC", "CỐT TRUYỆN", "HƯỚNG DẪN CHƠI", "THOÁT"
     };
 
     // Layout in native 1280x720 space
@@ -143,7 +143,7 @@ public class MainMenuScreen extends Screen {
                 game.setState(GameState.LEVEL_SELECT);
                 break;
             case 2:
-                game.setState(GameState.SETTINGS);
+                game.setState(GameState.STORY);
                 break;
             case 3:
                 game.setState(GameState.HOW_TO_PLAY);
@@ -361,16 +361,10 @@ public class MainMenuScreen extends Screen {
                 g.drawRect(cx - 5, cy + 2, 10, 8);
                 break;
             case 2:
-                g.drawOval(cx - 7, cy - 7, 14, 14);
-                g.fillOval(cx - 3, cy - 3, 6, 6);
-                for (int a = 0; a < 8; a++) {
-                    double angle = Math.PI * a / 4.0;
-                    int x1 = cx + (int) Math.round(8 * Math.cos(angle));
-                    int y1 = cy + (int) Math.round(8 * Math.sin(angle));
-                    int x2 = cx + (int) Math.round(12 * Math.cos(angle));
-                    int y2 = cy + (int) Math.round(12 * Math.sin(angle));
-                    g.drawLine(x1, y1, x2, y2);
-                }
+                g.drawRoundRect(cx - 9, cy - 11, 18, 22, 3, 3);
+                g.drawLine(cx - 5, cy - 10, cx - 5, cy + 10);
+                g.drawLine(cx - 1, cy - 4, cx + 5, cy - 4);
+                g.drawLine(cx - 1, cy + 1, cx + 5, cy + 1);
                 break;
             case 3:
                 g.drawRect(cx - 12, cy - 8, 12, 16);
