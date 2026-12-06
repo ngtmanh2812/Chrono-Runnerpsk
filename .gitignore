@@ -1,0 +1,33 @@
+# Java
+*.class
+
+# Build
+out/
+build/
+
+# VS Code
+.vscode/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary
+*.tmp
+*.log
+
+# Generated development diagnostics
+__pycache__/
+*.pyc
+
+# Older builds placed the javac argument file in the repository root
+/sources.txt
