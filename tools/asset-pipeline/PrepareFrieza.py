@@ -1,14 +1,11 @@
 """Pack the original Frieza drawings and their two battle palettes."""
 from pathlib import Path
 
-import numpy as np
 from PIL import Image
-from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "art/bosses/frieza/source"
 OUT = ROOT / "assets/bosses"
-FORMS = ("frieza", "golden_frieza", "black_frieza")
 SIZE = (240, 180)
 PIVOT = (120, 156)
 # Horizontal body anchors measured on a 512px-wide proof of each sheet.
@@ -21,9 +18,6 @@ ROWS = {
     "reaction": [("hurt", [77, 199, 330, 456]), ("death", [74, 198, 325, 451]),
                  ("transform", [74, 198, 325, 450]), ("intro", [75, 198, 326, 455])],
 }
-RAMP = [0, 38, 80, 120, 166, 206, 237, 255]
-GOLD = ["120d21", "38202d", "714327", "a7601c", "cc8824", "f9b83b", "ffe07a", "fff0ae"]
-BLACK = ["0b0816", "171323", "262337", "353347", "474858", "5b5d70", "85899c", "afb1bd"]
 
 
 def load_cell(sheet, row, col, row_cuts):
@@ -36,38 +30,23 @@ def load_cell(sheet, row, col, row_cuts):
     return cell, x
 
 
-def palette(image, form):
-    if form == "frieza":
-        return image
-    rgba = np.array(image)
-    r, g, b = rgba[:, :, :3].astype(float).transpose(2, 0, 1)
-    visible = rgba[:, :, 3] > 0
-    gem = (r > g + 9) & (b > g + 7) & visible
-    skin = visible & ~gem & (r - g < 36)
-    # The largest amethyst plate is the crown. Keep the exposed face lighter
-    # than the surrounding golden/graphite shell below that plate.
-    labels, count = ndimage.label(gem)
-    yy, xx = np.indices(r.shape)
-    face = np.zeros_like(skin)
-    if count:
-        cy, cx = np.where(labels == 1 + np.argmax(np.bincount(labels.ravel())[1:]))
-        face = skin & (abs(xx - cx.mean()) < max(4, np.ptp(cx) * .52)) & (yy >= cy.mean()) & (yy < cy.max() + 7)
-    ramp = GOLD if form == "golden_frieza" else BLACK
-    colors = np.array([tuple(bytes.fromhex(c)) for c in ramp])
-    luminance = .30*r + .59*g + .11*b
-    for channel in range(3):
-        rgba[:, :, channel][skin] = np.interp(luminance[skin], RAMP, colors[:, channel])
-    if form == "golden_frieza":
-        for channel, tint in enumerate((.87, .66, .94)):
-            rgba[:, :, channel][face] = luminance[face] * tint
-    else:
-        for channel, tint in enumerate((.93, .91, 1.0)):
-            rgba[:, :, channel][face] = luminance[face] * tint
-    return Image.fromarray(rgba)
+def demo_bank(form):
+    # The demo's authored frames share a foot pivot at (80, 104).
+    sheet = Image.open(SOURCE / f"{form}_demo.png").convert("RGBA")
+    clips = [clip for rows in ROWS.values() for clip, _ in rows]
+    assert sheet.size == (4 * 160, len(clips) * 120)
+    bank = {}
+    for row, clip in enumerate(clips):
+        frames = []
+        for col in range(4):
+            cell = sheet.crop((col*160, row*120, (col+1)*160, (row+1)*120))
+            frames.append(cell.resize(SIZE, Image.Resampling.NEAREST))
+        bank[clip] = frames
+    return bank
 
 
 def main():
-    banks = {form: {} for form in FORMS}
+    base = {}
     for name, rows in ROWS.items():
         sheet = Image.open(SOURCE / (name + ".png")).convert("RGBA")
         cuts = dict(motion=[0, 314, 615, 970, 1247], combat=[0, 306, 620, 925, 1246],
@@ -89,8 +68,9 @@ def main():
                 assert x > 0 and y >= 0 and x + scaled.width < SIZE[0]
                 frame = Image.new("RGBA", SIZE)
                 frame.paste(scaled, (x, y))
-                for form, bank in banks.items():
-                    bank.setdefault(clip, []).append(palette(frame, form))
+                base.setdefault(clip, []).append(frame)
+    banks = {"frieza": base, "golden_frieza": demo_bank("golden_frieza"),
+             "black_frieza": demo_bank("black_frieza")}
     for form, bank in banks.items():
         dest = OUT / form
         dest.mkdir(exist_ok=True)
