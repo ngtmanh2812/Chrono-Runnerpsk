@@ -2,18 +2,49 @@ package chronorunner.world;
 
 import chronorunner.entity.boss.TimeGuardian;
 import chronorunner.entity.boss.TheVoidCore;
+import chronorunner.entity.boss.Boss;
+import chronorunner.entity.boss.Frieza;
 import chronorunner.core.Game;
 
-/** Builds one of the two campaign chapter arenas. */
+/** Builds the campaign and challenge arenas. */
 public final class LevelFactory {
 
-    private static final double GROUND_Y = 656;
+    public static final String SPECIAL_BACKDROP = "assets/backgrounds/chapter_special.png";
 
     private LevelFactory() {
     }
 
     public static Level create(int chapter) {
+        return create(chapter, false);
+    }
+
+    public static Level create(int chapter, boolean friezaChallenge) {
+        if (friezaChallenge) return special();
         return chapter == 2 ? future() : past();
+    }
+
+    private static Level special() {
+        ArenaBackdrop art = new ArenaBackdrop(SPECIAL_BACKDROP, Game.HEIGHT);
+        // Top edges measured on the supplied 1600 x 672 image. Stairs,
+        // flames and ground fissures are part of the backdrop.
+        int[][] caps = {
+                {0, 249, 316}, {0, 393, 146},
+                {1299, 284, 301}, {1421, 401, 179},
+                {525, 374, 162}, {956, 375, 169},
+                {666, 254, 102}, {814, 193, 148}
+        };
+        double ground = art.toWorld(543);
+        Boss boss = new Frieza(art.toWorld(874), 0);
+        boss.y = ground - boss.height;
+        boss.grounded = true;
+        LevelBuilder builder = new LevelBuilder().chapter(TileType.SPECIAL.chapter).backdrop(art)
+                .groundY(ground).addGround().boss(boss)
+                .spawns(art.toWorld(325), art.toWorld(406));
+        for (int[] cap : caps) {
+            builder.addPlatform(art.toWorld(cap[0]), art.toWorld(cap[1]),
+                    art.toWorld(cap[2]), art.toWorld(12));
+        }
+        return builder.build();
     }
 
     private static Level past() {
@@ -27,7 +58,8 @@ public final class LevelFactory {
                 {1166, 466, 175}, {1572, 536, 348}
         };
         double ground = art.toWorld(638);
-        TimeGuardian boss = new TimeGuardian(art.toWorld(1440), 0);
+        double spawn = art.toWorld(1440);
+        Boss boss = new TimeGuardian(spawn, 0);
         boss.y = ground - boss.height;
         boss.grounded = true;
         LevelBuilder builder = new LevelBuilder().chapter(1).backdrop(art)
@@ -57,7 +89,7 @@ public final class LevelFactory {
         double ground = art.toWorld(568);
         // Airborne start above the right suspended slab. Keep the core's
         // existing center pivot, gravity, teleport/dive and attack behavior.
-        TheVoidCore boss = new TheVoidCore(art.toWorld(1260), art.toWorld(170));
+        Boss boss = new TheVoidCore(art.toWorld(1260), art.toWorld(170));
         LevelBuilder builder = new LevelBuilder().chapter(2).backdrop(art)
                 .groundY(ground).addGround().boss(boss)
                 .spawns(art.toWorld(650), art.toWorld(730));

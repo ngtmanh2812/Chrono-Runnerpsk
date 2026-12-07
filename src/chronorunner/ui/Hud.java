@@ -15,6 +15,7 @@ import chronorunner.entity.boss.Boss;
 import chronorunner.gfx.Art;
 import chronorunner.gfx.PixelFont;
 import chronorunner.world.Level;
+import chronorunner.world.TileType;
 
 /** In-game overlay: health, guard, energy, per-slot skill cooldowns and controls. */
 public class Hud {
@@ -83,7 +84,8 @@ public class Hud {
     public void render(Graphics2D g, Level level, List<Player> players) {
         g.setFont(UiKit.SMALL);
         g.setColor(UiKit.MUTED);
-        g.drawString("CHAPTER " + level.chapter() + "  —  " + level.tile().placeName, 24, 28);
+        String chapterLabel = level.tile() == TileType.SPECIAL ? "SPECIAL CHAPTER" : "CHAPTER " + level.chapter();
+        g.drawString(chapterLabel + "  —  " + level.tile().placeName, 24, 28);
         if (Player.isGodModeEnabled()) {
             g.setColor(UiKit.ACCENT);
             g.drawString("TEST: GOD MODE", Game.WIDTH - 170, 28);

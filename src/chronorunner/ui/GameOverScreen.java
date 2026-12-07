@@ -28,6 +28,7 @@ public class GameOverScreen extends GameplayOverlayScreen {
 
     @Override
     protected String description() {
+        if (game.getSession().friezaChallenge) return "Frieza vẫn đang chờ.";
         TileType tile = TileType.of(game.getSession().chapter);
         return tile.bossName + " vẫn đang chờ.";
     }

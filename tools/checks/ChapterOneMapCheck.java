@@ -33,8 +33,9 @@ public final class ChapterOneMapCheck {
         final List<Player> players = new ArrayList<>();
         final List<Platform> platforms;
         World() { this(1); }
-        World(int chapter) {
-            level = LevelFactory.create(chapter);
+        World(int chapter) { this(LevelFactory.create(chapter)); }
+        World(Level level) {
+            this.level = level;
             platforms = new ArrayList<>(level.platforms());
         }
         int attacks;

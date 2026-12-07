@@ -15,7 +15,11 @@ public enum TileType {
             "Đối mặt với những gì sẽ xảy ra để thay đổi tương lai.\n\n"
                     + "Trong thành phố neon bị máy móc kiểm soát, Phan Sĩ Kiên phải vượt qua hệ thống "
                     + "phòng thủ và đánh bại The Void Core.",
-            new Color(8, 28, 72), new Color(23, 13, 58), new Color(46, 74, 132), new Color(47, 206, 255));
+            new Color(8, 28, 72), new Color(23, 13, 58), new Color(46, 74, 132), new Color(47, 206, 255)),
+
+    SPECIAL(3, "Tàn Tích Đảo Nổi", "Frieza",
+            "Hạ lần lượt Frieza, Golden Frieza và Black Frieza.",
+            new Color(18, 81, 74), new Color(16, 31, 38), new Color(55, 103, 87), new Color(111, 227, 187));
 
     public final int chapter;
     public final String placeName;

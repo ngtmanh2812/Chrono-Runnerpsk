@@ -48,6 +48,8 @@ Bấm riêng từng nhịp để nối combo. Có thể nối sớm ở phần t
 
 Hạ boss để thắng. Thắng Chương 1 mở Chương 2. Khi toàn bộ người chơi bị hạ, màn **Game Over** cho phép chơi lại từ đầu chương. **Pause**, **Game Over** và **Victory** hiển thị trên khung cảnh trận đấu. Tiến trình mở chương và tùy chọn rung được ghi vào `saves/progress.properties`.
 
+**Special Chapter — Tàn Tích Đảo Nổi**. Ở màn chọn chương, nhấn **F** hoặc bấm thẻ **Special Chapter** để vào đấu trường riêng của Frieza. Người chơi có thể nhảy xuyên các bệ đá từ dưới lên và đáp trên mặt bệ. Hạ lần lượt **Frieza → Golden Frieza → Black Frieza** để thắng thử thách. Phím **Enter** bắt đầu trận boss của chương đang chọn.
+
 ## Cấu trúc project
 
 ```text

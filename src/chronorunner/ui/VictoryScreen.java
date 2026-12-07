@@ -17,7 +17,7 @@ public class VictoryScreen extends GameplayOverlayScreen {
     @Override
     public void onEnter() {
         chapter = game.getSession().chapter;
-        if (chapter >= Progress.TOTAL_CHAPTERS) {
+        if (game.getSession().friezaChallenge || chapter >= Progress.TOTAL_CHAPTERS) {
             menu = new Menu("VỀ MENU CHÍNH");
         } else {
             menu = new Menu("CHƯƠNG TIẾP THEO", "VỀ MENU CHÍNH");
@@ -33,7 +33,7 @@ public class VictoryScreen extends GameplayOverlayScreen {
             return;
         }
         if (!menuConfirmed()) return;
-        if (chapter < Progress.TOTAL_CHAPTERS && menu.index() == 0) {
+        if (!game.getSession().friezaChallenge && chapter < Progress.TOTAL_CHAPTERS && menu.index() == 0) {
             game.getSession().chapter = chapter + 1;
             game.setState(GameState.LEVEL_SELECT);
         } else {
@@ -42,16 +42,21 @@ public class VictoryScreen extends GameplayOverlayScreen {
     }
 
     @Override
-    protected String description() { return TileType.of(chapter).bossName + " đã bị đánh bại."; }
+    protected String description() {
+        String boss = game.getSession().friezaChallenge ? "Black Frieza" : TileType.of(chapter).bossName;
+        return boss + " đã bị đánh bại.";
+    }
 
     @Override
     protected String subtitle() {
+        if (game.getSession().friezaChallenge) return "Bạn đã vượt qua cả ba dạng Frieza.";
         return chapter >= Progress.TOTAL_CHAPTERS
                 ? "Dòng thời gian đã được khôi phục." : "Một kỷ nguyên mới đang chờ bạn.";
     }
 
     @Override
     protected String footnote() {
+        if (game.getSession().friezaChallenge) return "HOÀN THÀNH THỬ THÁCH FRIEZA";
         if (chapter >= Progress.TOTAL_CHAPTERS) return "CẢM ƠN BẠN ĐÃ CHƠI CHRONO RUNNER!";
         return "ĐÃ MỞ KHÓA: CHƯƠNG " + (chapter + 1) + " / "
                 + TileType.of(chapter + 1).placeName.toUpperCase(java.util.Locale.ROOT);

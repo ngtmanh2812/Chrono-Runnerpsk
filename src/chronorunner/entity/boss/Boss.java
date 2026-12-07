@@ -85,8 +85,12 @@ public abstract class Boss extends Character {
         addAnimation("ultimate", .10, false);
     }
 
-    private void addAnimation(String state, double seconds, boolean loop) {
-        anim.add(state, Art.bossAnimation(name, state).animation(state, seconds, loop));
+    protected final void addAnimation(String state, double seconds, boolean loop) {
+        anim.add(state, sprites(state).animation(state, seconds, loop));
+    }
+
+    protected SpriteSet sprites(String state) {
+        return Art.bossAnimation(getName(), state);
     }
 
     @Override
@@ -424,9 +428,9 @@ public abstract class Boss extends Character {
             // the bank's visual breakdown, never the reverse: Attack still
             // owns the existing damage/contact gate and movement timing.
             double progress = action.animationProgress();
-            var layout = Art.bossAnimation(name, actionAnimation).layout();
+            var layout = sprites(actionAnimation).layout();
             if (windup) {
-                var windupLayout = Art.bossAnimation(name, actionWindupAnimation).layout();
+                var windupLayout = sprites(actionWindupAnimation).layout();
                 double local = progress * 3;
                 anim.current().setProgress(windupLayout == null ? local
                         : windupLayout.frameProgress(actionWindupAnimation, local,
@@ -464,7 +468,7 @@ public abstract class Boss extends Character {
                 : (slow > 0 ? PixelSprite.Mode.SLOW : PixelSprite.Mode.NORMAL);
         Animation current = anim.current();
         String animation = anim.currentName();
-        SpriteSet sprites = Art.bossAnimation(name, animation);
+        SpriteSet sprites = sprites(animation);
         PixelSprite art = sprites.frame(current == null ? 0 : current.frame());
         // Visual size is independent of the terrain body. damageBounds() aligns
         // the vulnerable torso separately without inflating world collision.

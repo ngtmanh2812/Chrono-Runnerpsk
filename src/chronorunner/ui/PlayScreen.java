@@ -79,7 +79,7 @@ public class PlayScreen extends Screen implements CombatWorld {
     @Override
     public void onEnter() {
         GameSession session = game.getSession();
-        level = LevelFactory.create(session.chapter);
+        level = LevelFactory.create(session.chapter, session.friezaChallenge);
 
         players.clear();
         enemies.clear();
@@ -231,9 +231,11 @@ public class PlayScreen extends Screen implements CombatWorld {
         if (endTimer > 0) return;
 
         if (victory) {
-            int unlocked = Math.min(game.getSession().chapter + 1, Progress.TOTAL_CHAPTERS);
-            game.getProgress().unlockThrough(unlocked);
-            game.saveProgress();
+            if (!game.getSession().friezaChallenge) {
+                int unlocked = Math.min(game.getSession().chapter + 1, Progress.TOTAL_CHAPTERS);
+                game.getProgress().unlockThrough(unlocked);
+                game.saveProgress();
+            }
             game.setState(GameState.VICTORY);
         } else {
             game.setState(GameState.GAME_OVER);

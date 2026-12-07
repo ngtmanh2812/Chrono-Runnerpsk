@@ -9,6 +9,7 @@ import java.awt.GradientPaint;
 import java.awt.Graphics2D;
 import java.awt.LinearGradientPaint;
 import java.awt.Paint;
+import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.awt.event.KeyEvent;
 import java.awt.geom.Path2D;
@@ -25,6 +26,7 @@ import chronorunner.core.Game;
 import chronorunner.core.GameState;
 import chronorunner.core.InputHandler;
 import chronorunner.core.Screen;
+import chronorunner.world.LevelFactory;
 import chronorunner.world.TileType;
 
 /** Gritty battle-forged chapter selection screen matching the action combat style. */
@@ -49,6 +51,7 @@ public class LevelSelectScreen extends Screen {
     private static final int CARD_PAD_OUTER = 14; // PNG is 556x480 with 14px glow pad
     private static final int CARD_Y = 166;
     private static final int CARD_GAP = 56;
+    private static final Rectangle SPECIAL_CARD = new Rectangle((Game.WIDTH - 552) / 2, 632, 552, 38);
 
     // Preview window bounds inside the 528x452 forged frame
     private static final int PREV_OX = 10;
@@ -71,6 +74,7 @@ public class LevelSelectScreen extends Screen {
     private final BufferedImage cardPastActive;
     private final BufferedImage cardFutureActive;
     private final BufferedImage cardIdle;
+    private final BufferedImage specialPreview;
     private final BufferedImage[] previews = new BufferedImage[2];
 
     private final Font stageFont;
@@ -91,6 +95,7 @@ public class LevelSelectScreen extends Screen {
         cardPastActive = loadImage(CARD_PAST_ACTIVE);
         cardFutureActive = loadImage(CARD_FUTURE_ACTIVE);
         cardIdle = loadImage(CARD_IDLE);
+        specialPreview = loadImage(LevelFactory.SPECIAL_BACKDROP);
         previews[0] = loadImage(PREVIEW_PATHS[0]);
         previews[1] = loadImage(PREVIEW_PATHS[1]);
 
@@ -151,8 +156,15 @@ public class LevelSelectScreen extends Screen {
             game.setState(GameState.MAIN_MENU);
             return;
         }
+        if (in.wasPressed(KeyEvent.VK_F)
+                || (in.wasPrimaryClicked() && SPECIAL_CARD.contains(in.clickX(), in.clickY()))) {
+            game.getSession().friezaChallenge = true;
+            game.setState(GameState.PLAYING);
+            return;
+        }
         if ((in.wasPressed(KeyEvent.VK_ENTER) || in.wasPressed(KeyEvent.VK_SPACE))
                 && game.getProgress().isUnlocked(selected + 1)) {
+            game.getSession().friezaChallenge = false;
             game.getSession().chapter = selected + 1;
             game.setState(GameState.PLAYING);
         }
@@ -172,6 +184,7 @@ public class LevelSelectScreen extends Screen {
         drawChapterCard(g, 0, startX, CARD_Y, selected == 0);
         drawChapterCard(g, 1, startX + CARD_W + CARD_GAP, CARD_Y, selected == 1);
 
+        drawSpecialCard(g);
         drawFooter(g);
         g.dispose();
     }
@@ -474,8 +487,29 @@ public class LevelSelectScreen extends Screen {
         g.setStroke(new BasicStroke(1f));
     }
 
+    private void drawSpecialCard(Graphics2D g) {
+        int x = SPECIAL_CARD.x, y = SPECIAL_CARD.y;
+        int width = SPECIAL_CARD.width, height = SPECIAL_CARD.height;
+        TileType theme = TileType.SPECIAL;
+        InputHandler in = game.getInput();
+        boolean hovered = SPECIAL_CARD.contains(in.pointerX(), in.pointerY());
+        g.setColor(hovered ? new Color(24, 60, 54) : new Color(13, 32, 32));
+        g.fillRect(x, y, width, height);
+        if (specialPreview != null) {
+            g.drawImage(specialPreview, x + 3, y + 3, 77, height - 6, null);
+        }
+        g.setColor(theme.accent);
+        g.drawRect(x, y, width - 1, height - 1);
+        g.setFont(kickerFont);
+        g.drawString("SPECIAL CHAPTER", x + 94, y + 24);
+        g.setFont(bodyFont);
+        g.setColor(TEXT_WHITE);
+        g.drawString(theme.placeName, x + 232, y + 24);
+        drawKeyPrompt(g, x + width - 119, y + 24, "F", "Đấu Frieza", theme.accent);
+    }
+
     private void drawFooter(Graphics2D g) {
-        int cy = 682;
+        int cy = 702;
         if (selected == 1 && !game.getProgress().isUnlocked(2)) {
             String msg = "Đánh bại Boss Chương 1 — Quá Khứ để mở khóa Chương 2";
             g.setFont(hintFont);
