@@ -6,25 +6,16 @@ import chronorunner.core.InputHandler;
 import chronorunner.entity.Player;
 
 /**
- * Builds playable characters.
- * Indices 0..2 are available in all modes.
- * Indices 3..9 (Son Goku, Vegeta, IShowSpeed, Asuna Yuuki, Frieza, Luffy, Naruto)
- * are exclusive to 1v1 PvP.
+ * Builds playable characters from the roster shared by all modes.
  */
 public final class CharacterFactory {
 
-    public static final int CAMPAIGN_COUNT = 3;
     public static final String[] NAMES = {
             "Phan Sĩ Kiên", "Ronaldo", "Độ Mixi", "Son Goku", "Vegeta",
             "IShowSpeed", "Asuna Yuuki", "Frieza", "Luffy", "Naruto"
     };
 
     private CharacterFactory() {
-    }
-
-    /** Number of selectable fighters for the active mode (10 in 1v1 PvP, 3 in 1P/2P Co-op). */
-    public static int rosterCount(boolean pvpMode) {
-        return pvpMode ? NAMES.length : CAMPAIGN_COUNT;
     }
 
     public static Player create(int index, int playerIndex, InputHandler input, double x, double y) {

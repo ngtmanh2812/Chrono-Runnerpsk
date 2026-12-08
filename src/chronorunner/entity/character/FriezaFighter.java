@@ -13,8 +13,9 @@ import chronorunner.entity.SkillPulse;
 import chronorunner.util.Rect;
 import chronorunner.world.CombatWorld;
 
-/** PvP-exclusive Emperor of the Universe: Death Beam, Tail Slam, and Death Ball. */
+/** Playable Frieza: Death Beam, Tail Slam, and Death Ball. */
 public class FriezaFighter extends Player {
+    private static final int DEATH_BALL_SIZE = 92;
 
     public FriezaFighter(int playerIndex, InputHandler input, double x, double y) {
         super(playerIndex, input, "Frieza", x, y, keysFor(playerIndex));
@@ -56,9 +57,10 @@ public class FriezaFighter extends Player {
             world.shake(0.35);
         } else {
             // Colossal black-purple Death Ball
+            double ballY = bottom() - DEATH_BALL_SIZE / 2.0 - 4;
             world.addProjectile(new SaiyanProjectile(
-                    sx + facing * 18, centerY() - 14,
-                    facing * 540, 0, 34, 92, 92,
+                    sx + facing * 18, ballY,
+                    facing * 540, 0, 34, DEATH_BALL_SIZE, DEATH_BALL_SIZE,
                     new DamageInfo(125, 440 * facing, -360, true, 0.95),
                     accentColor, 2.2, "frieza_orb", "frieza_burst", facing, 1.40).withOwner(this));
             world.addParticle(SaiyanProjectile.burst(centerX(), bottom() - 10, "frieza_burst", 1.15));

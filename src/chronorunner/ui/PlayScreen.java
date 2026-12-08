@@ -28,6 +28,7 @@ import chronorunner.entity.LightningStrike;
 import chronorunner.entity.Particle;
 import chronorunner.entity.Player;
 import chronorunner.entity.Projectile;
+import chronorunner.entity.SaiyanProjectile;
 import chronorunner.entity.SwordVisualEffect;
 import chronorunner.entity.boss.Boss;
 import chronorunner.entity.character.CharacterFactory;
@@ -55,6 +56,7 @@ public class PlayScreen extends Screen implements CombatWorld {
     private static final double PARRY_ENERGY_BONUS = 25.0;
     private static final double PARRY_STUN_SECONDS = 1.4;
     private static final double COMBO_TIMEOUT = 2.5;
+    private static final double PVP_MAX_HITSTOP = 2.0 / 60;
 
     private final InputHandler input;
     private final Hud hud = new Hud();
@@ -146,6 +148,7 @@ public class PlayScreen extends Screen implements CombatWorld {
             players.add(player);
         }
         enemies.addAll(level.enemies());
+        if (pvpMode) SaiyanProjectile.preloadEffects();
 
         camera = new Camera(Game.WIDTH, Game.HEIGHT);
         double focus = players.isEmpty() ? level.width() / 2.0
@@ -171,9 +174,10 @@ public class PlayScreen extends Screen implements CombatWorld {
             return;
         }
 
-        // 2. Hitstop freeze frame (30-65ms) while camera shake keeps vibrating for visceral impact
+        // Camera feedback continues while the combat simulation freezes.
         if (hitstopTimer > 0) {
             hitstopTimer = Math.max(0, hitstopTimer - dt);
+            if (endTimer < 0 && !isRoundFinished()) input.deferPressedKeys();
             camera.update(dt);
             return;
         }
@@ -398,24 +402,21 @@ public class PlayScreen extends Screen implements CombatWorld {
 
     private void finishBossVictoryTransition() {
         GameSession session = game.getSession();
-        if (!session.friezaChallenge) {
-            int unlocked = Math.min(session.chapter + 1, Progress.TOTAL_CHAPTERS);
-            game.getProgress().unlockThrough(unlocked);
-            if (session.chapter >= Progress.TOTAL_CHAPTERS) {
-                game.getProgress().setTrueEndingUnlocked(true);
-                game.saveProgress();
-                session.endingFromFrieza = false;
-                game.setState(GameState.TRUE_ENDING);
-                return;
-            }
-            game.saveProgress();
+        if (session.friezaChallenge) {
             game.setState(GameState.VICTORY);
-        } else {
+            return;
+        }
+
+        int unlocked = Math.min(session.chapter + 1, Progress.TOTAL_CHAPTERS);
+        game.getProgress().unlockThrough(unlocked);
+        if (session.chapter >= Progress.TOTAL_CHAPTERS) {
             game.getProgress().setTrueEndingUnlocked(true);
             game.saveProgress();
-            session.endingFromFrieza = true;
             game.setState(GameState.TRUE_ENDING);
+            return;
         }
+        game.saveProgress();
+        game.setState(GameState.VICTORY);
     }
 
     private void celebrateBossDefeat(Boss boss) {
@@ -671,16 +672,18 @@ public class PlayScreen extends Screen implements CombatWorld {
         } else if (info.meleeStep == 2 || info.amount >= 40) {
             freeze = 0.035;
         }
-        if (freeze > hitstopTimer) {
-            hitstopTimer = freeze;
-        }
+        requestHitstop(freeze);
+    }
+
+    private void requestHitstop(double duration) {
+        hitstopTimer = Math.max(hitstopTimer, pvpMode ? Math.min(duration, PVP_MAX_HITSTOP) : duration);
     }
 
     private void triggerPerfectParry(Player defender, Character attacker) {
         defender.addEnergy(PARRY_ENERGY_BONUS);
         slowMoTimer = SLOW_MO_DURATION;
         slowMoImmunePlayer = defender.playerIndex;
-        hitstopTimer = Math.max(hitstopTimer, 0.065);
+        requestHitstop(0.065);
         shake(0.46);
 
         Character stunTarget = attacker != null ? attacker : level.boss();

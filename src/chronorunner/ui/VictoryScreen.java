@@ -27,7 +27,9 @@ public class VictoryScreen extends GameplayOverlayScreen {
 
         if (pvp) {
             menu = new Menu("ĐẤU LẠI", "ĐỔI NHÂN VẬT", "VỀ MENU CHÍNH");
-        } else if (session.friezaChallenge || chapter >= Progress.TOTAL_CHAPTERS) {
+        } else if (session.friezaChallenge) {
+            menu = new Menu("VỀ MENU CHÍNH");
+        } else if (chapter >= Progress.TOTAL_CHAPTERS) {
             menu = new Menu("XEM KẾT THÚC THẬT", "VỀ MENU CHÍNH");
         } else {
             menu = new Menu("CHƯƠNG TIẾP THEO", "VỀ MENU CHÍNH");
@@ -56,9 +58,10 @@ public class VictoryScreen extends GameplayOverlayScreen {
             return;
         }
 
-        if (session.friezaChallenge || chapter >= Progress.TOTAL_CHAPTERS) {
+        if (session.friezaChallenge) {
+            game.setState(GameState.MAIN_MENU);
+        } else if (chapter >= Progress.TOTAL_CHAPTERS) {
             if (menu.index() == 0) {
-                session.endingFromFrieza = session.friezaChallenge;
                 game.setState(GameState.TRUE_ENDING);
             } else {
                 game.setState(GameState.MAIN_MENU);

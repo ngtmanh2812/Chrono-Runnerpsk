@@ -37,7 +37,6 @@ public final class TrueEndingScreen extends Screen {
     private static final Color GOLD = new Color(255, 206, 86);
     private static final Color CRIMSON = new Color(255, 84, 108);
     private static final Color VIOLET = new Color(206, 98, 255);
-    private static final Color EMERALD = new Color(111, 227, 187);
 
     private final List<Slide> slides = new ArrayList<>();
     private final List<BufferedImage> artCache = new ArrayList<>();
@@ -50,7 +49,6 @@ public final class TrueEndingScreen extends Screen {
     private int page;
     private double revealedChars;
     private double animTime;
-    private boolean fromFrieza;
 
     public TrueEndingScreen(Game game) {
         super(game);
@@ -89,7 +87,6 @@ public final class TrueEndingScreen extends Screen {
 
     @Override
     public void onEnter() {
-        fromFrieza = game.getSession().endingFromFrieza;
         slides.clear();
         artCache.clear();
 
@@ -121,21 +118,12 @@ public final class TrueEndingScreen extends Screen {
                         + "kênh chat chỉ toàn 'Lươn quá anh ơi!' — nhưng hũ khô gà trên bàn vẫn còn âm ấm tia điện.",
                 "assets/ui/story/do_mixi.png", GOLD, false));
 
-        if (fromFrieza) {
-            slides.add(new Slide(
-                    "ULTIMATE TRUE ENDING   //   CHIẾN THẮNG TUYỆT ĐỐI",
-                    "BẠO CHÚA VŨ TRỤ SỤP ĐỔ",
-                    "Cả ba hình thái Frieza — Final Form, Golden Frieza và Black Frieza — đều đã bại trận tại Tàn Tích Đảo Nổi. "
-                            + "Mối đe dọa ngoài vũ trụ chấm dứt vĩnh viễn. Cảm ơn bạn đã chinh phục trọn vẹn CHRONO RUNNER!",
-                    LevelFactory.SPECIAL_BACKDROP, EMERALD, true));
-        } else {
-            slides.add(new Slide(
-                    "HẬU TRUYỆN   //   MỐI ĐE DỌA NGOÀI VŨ TRỤ",
-                    "BÓNG TỐI TRÊN ĐẢO NỔI: FRIEZA",
-                    "Xa ngoài rìa thiên hà, dư chấn từ Lõi Hư Không đã vô tình đánh thức một vết nứt mới tại Tàn Tích Đảo Nổi. "
-                            + "Một luồng khí tím rợn người bùng lên kèm tiếng cười lạnh lẽo: 'Hô hô hô... Trái Đất có vẻ thú vị hơn ta nghĩ.' — SPECIAL CHAPTER ĐÃ SẴN SÀNG!",
-                    LevelFactory.SPECIAL_BACKDROP, VIOLET, true));
-        }
+        slides.add(new Slide(
+                "HẬU TRUYỆN   //   MỐI ĐE DỌA NGOÀI VŨ TRỤ",
+                "BÓNG TỐI TRÊN ĐẢO NỔI: FRIEZA",
+                "Xa ngoài rìa thiên hà, dư chấn từ Lõi Hư Không đã vô tình đánh thức một vết nứt mới tại Tàn Tích Đảo Nổi. "
+                        + "Một luồng khí tím rợn người bùng lên kèm tiếng cười lạnh lẽo: 'Hô hô hô... Trái Đất có vẻ thú vị hơn ta nghĩ.' — SPECIAL CHAPTER ĐÃ SẴN SÀNG!",
+                LevelFactory.SPECIAL_BACKDROP, VIOLET, true));
 
         for (Slide s : slides) {
             artCache.add(loadImage(s.artPath()));
@@ -181,7 +169,7 @@ public final class TrueEndingScreen extends Screen {
         if (page < slides.size() - 1) {
             page++;
             revealedChars = 0;
-        } else if (!fromFrieza && (in.wasPressed(KeyEvent.VK_F) || in.wasPressed(KeyEvent.VK_ENTER))) {
+        } else if (in.wasPressed(KeyEvent.VK_F) || in.wasPressed(KeyEvent.VK_ENTER)) {
             // Jump straight into Frieza Special Chapter from the post-credit reveal!
             game.getSession().friezaChallenge = true;
             game.getSession().chapter = 3;
@@ -267,10 +255,8 @@ public final class TrueEndingScreen extends Screen {
         String prompt;
         if (page < slides.size() - 1) {
             prompt = "ENTER / SPACE: TRANG TIẾP   •   A: TRANG TRƯỚC   •   ESC: MENU CHÍNH";
-        } else if (!fromFrieza) {
-            prompt = "ENTER: KHIÊU CHIẾN SPECIAL CHAPTER (FRIEZA) NGAY   •   ESC: VỀ MENU CHÍNH";
         } else {
-            prompt = "ENTER / ESC: VỀ MENU CHÍNH";
+            prompt = "ENTER: KHIÊU CHIẾN SPECIAL CHAPTER (FRIEZA) NGAY   •   ESC: VỀ MENU CHÍNH";
         }
         int pw = g.getFontMetrics().stringWidth(prompt);
         drawShadow(g, prompt, (Game.WIDTH - pw) / 2, Game.HEIGHT - 26,

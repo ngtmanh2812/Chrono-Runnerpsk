@@ -46,11 +46,14 @@ public final class FriezaCheck {
         game.getSession().chapter = 2;
         game.setState(GameState.LEVEL_SELECT);
         ImageIO.write(MenuFlowCheck.render(game), "png", Path.of("out/art/special-chapter-picker.png").toFile());
-        MenuFlowCheck.click(game, 50, 90);
+        MenuFlowCheck.press(game, KeyEvent.VK_F);
+        MenuFlowCheck.click(game, 20, 83);
         MenuFlowCheck.check(game.getState() == GameState.PLAYING, "Special Chapter card did not launch");
         game.setState(GameState.LEVEL_SELECT);
         MenuFlowCheck.press(game, KeyEvent.VK_F);
+        MenuFlowCheck.press(game, KeyEvent.VK_ENTER);
         MenuFlowCheck.check(game.getState() == GameState.PLAYING, "Challenge did not launch");
+        MenuFlowCheck.press(game, KeyEvent.VK_TAB);
         var screen = (PlayScreen)game.screen(GameState.PLAYING);
         var level = (Level)MenuFlowCheck.field(screen, "level");
         var boss = (Frieza)level.boss();
@@ -112,8 +115,11 @@ public final class FriezaCheck {
         for (int tick = 0; tick < 120; tick++) game.update(DT);
         MenuFlowCheck.check(boss.isDead() && game.getState() == GameState.VICTORY, "Final KO did not win");
         MenuFlowCheck.check(game.saves == 0, "Challenge modified campaign progress");
+        MenuFlowCheck.press(game, KeyEvent.VK_ENTER);
+        MenuFlowCheck.check(game.getState() == GameState.MAIN_MENU, "Frieza victory must return to the menu");
         game.getSession().chapter = 1;
         game.setState(GameState.LEVEL_SELECT);
+        MenuFlowCheck.press(game, KeyEvent.VK_RIGHT);
         MenuFlowCheck.press(game, KeyEvent.VK_ENTER);
         level = (Level)MenuFlowCheck.field(screen, "level");
         MenuFlowCheck.check(!(level.boss() instanceof Frieza), "Campaign boss was replaced");

@@ -71,7 +71,16 @@ public final class DialogueScripts {
         }
         int p1 = session.characterIndex[0];
         List<Line> lines = new ArrayList<>();
-        if (session.friezaChallenge) {
+        if (p1 >= 3) {
+            if (session.friezaChallenge) {
+                lines.add(bossLine("Frieza", FRIEZA_COLOR, "Ngươi đã đến tận đây để khiêu chiến ta sao?"));
+            } else if (session.chapter == 2) {
+                lines.add(bossLine("The Void Core", VOID_COLOR, "PHÁT HIỆN KẺ XÂM NHẬP. KÍCH HOẠT PHÒNG VỆ."));
+            } else {
+                lines.add(bossLine("The Time Guardian", GUARDIAN_COLOR, "Ai dám bước vào tàn tích này?"));
+            }
+            lines.add(heroLine(p1, false, "Ta đến đây vì vết nứt thời gian. Nếu ngươi cản đường, ta sẽ tự mở lối."));
+        } else if (session.friezaChallenge) {
             lines.addAll(friezaIntro(p1));
         } else if (session.chapter == 2) {
             lines.addAll(voidCoreIntro(p1));
@@ -88,25 +97,17 @@ public final class DialogueScripts {
 
     /** Post-battle dialogue after defeating a boss (before Victory / True Ending). */
     public static List<Line> postBossVictory(GameSession session) {
+        if (session.friezaChallenge) return List.of();
         int p1 = session.characterIndex[0];
         List<Line> lines = new ArrayList<>();
-        if (session.friezaChallenge) {
-            lines.add(bossLine("Black Frieza", FRIEZA_COLOR,
-                    "Kh-không thể nào... Một kẻ phàm trần lại đánh gục cả hình thái tối thượng của ta?!"));
-            lines.add(heroLine(p1, false, switch (p1) {
-                case 1 -> "Tốc độ, kỹ thuật và ý chí — bóng đá dạy tôi không bao giờ khuất phục trước bất kỳ đế chế nào. SIUUU!";
-                case 2 -> "Thôi anh Frieza về hành tinh dưỡng sức đi nhé, dính combo khô gà với cú điện thoại là hết bài luôn!";
-                default -> "Vết nứt ngoài vũ trụ đã đóng lại. Dòng thời gian từ giờ sẽ thuộc về chính chúng ta.";
-            }));
-            return lines;
-        }
         if (session.chapter == 2) {
             lines.add(bossLine("The Void Core", VOID_COLOR,
                     "HỆ THỐNG... QUÁ TẢI... MẠCH HƯ KHÔNG ĐANG SỤP ĐỔ..."));
             lines.add(heroLine(p1, false, switch (p1) {
                 case 1 -> "Trận đấu kết thúc! Cánh cổng trở về đã mở ra — đã đến lúc ăn mừng chiến thắng này!";
                 case 2 -> "Xong cái lõi máy móc này rồi! Về làm nồi lẩu ăn mừng thôi anh em ơi!";
-                default -> "Lõi Hư Không đã tan vỡ. Dòng thời gian đang tự khâu lại... nhưng sao bầu trời phía xa vẫn còn dư chấn?";
+                case 0 -> "Lõi Hư Không đã tan vỡ. Dòng thời gian đang tự khâu lại... nhưng sao bầu trời phía xa vẫn còn dư chấn?";
+                default -> "Lõi Hư Không đã sụp đổ. Đã đến lúc trở về.";
             }));
             return lines;
         }
@@ -115,7 +116,8 @@ public final class DialogueScripts {
         lines.add(heroLine(p1, false, switch (p1) {
             case 1 -> "Tương lai à? Dù đối thủ phía trước là cỗ máy gì đi nữa, tôi cũng sẽ ghi bàn quyết định!";
             case 2 -> "Ông Vệ Thần nói sớm có phải đỡ mất công gõ không. Đi sang Tương Lai xem máy móc làm ăn kiểu gì nào!";
-            default -> "Đúng như mình phán đoán — sự cố không đến từ quá khứ. Điểm đến tiếp theo: Thành Phố Tương Lai.";
+            case 0 -> "Đúng như mình phán đoán — sự cố không đến từ quá khứ. Điểm đến tiếp theo: Thành Phố Tương Lai.";
+            default -> "Vậy câu trả lời nằm ở Thành Phố Tương Lai. Ta sẽ đến đó.";
         }));
         return lines;
     }

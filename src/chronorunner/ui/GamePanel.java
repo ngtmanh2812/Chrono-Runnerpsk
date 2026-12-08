@@ -92,16 +92,16 @@ public class GamePanel extends JPanel implements Runnable {
             // queue up an unbounded burst of catch-up steps.
             accumulator += Math.min(elapsed, MAX_STEPS * FIXED_DT);
 
-            input.beginFrame();
             int steps = 0;
             synchronized (frameLock) {
                 while (accumulator >= FIXED_DT && steps < MAX_STEPS) {
+                    // Poll every simulation step so inputs deferred by hitstop can
+                    // reach the fighters even during a catch-up burst.
+                    input.beginFrame();
                     game.update(FIXED_DT);
+                    input.endFrame();
                     accumulator -= FIXED_DT;
                     steps++;
-                    // Only the first step may see this frame's key edges,
-                    // otherwise one jump press would be consumed twice.
-                    if (steps == 1) input.endFrame();
                 }
             }
             if (steps == MAX_STEPS) accumulator = 0;

@@ -17,7 +17,21 @@ import chronorunner.world.CombatWorld;
 /** Animated Dragon Ball energy beam or ki orb using the extracted Goku & Vegeta FX sprites. */
 public final class SaiyanProjectile extends Projectile {
 
+    private static final File EFFECT_DIRECTORY = new File("assets/effects/saiyan");
     private static final Map<String, BufferedImage[]> CACHE = new HashMap<>();
+    private static boolean effectsPreloaded;
+
+    /** Warm the effects before a PvP round so simultaneous casts never start with PNG decoding. */
+    public static void preloadEffects() {
+        if (effectsPreloaded) return;
+        String suffix = "_1.png";
+        String[] firstFrames = EFFECT_DIRECTORY.list((directory, name) -> name.endsWith(suffix));
+        if (firstFrames == null) return;
+        for (String name : firstFrames) {
+            loadFrames(name.substring(0, name.length() - suffix.length()));
+        }
+        effectsPreloaded = true;
+    }
 
     private final String fxPrefix;
     private final String burstPrefix;
@@ -85,7 +99,7 @@ public final class SaiyanProjectile extends Projectile {
             BufferedImage[] out = new BufferedImage[4];
             int count = 0;
             for (int i = 0; i < 4; i++) {
-                File f = new File("assets/effects/saiyan/" + key + "_" + (i + 1) + ".png");
+                File f = new File(EFFECT_DIRECTORY, key + "_" + (i + 1) + ".png");
                 if (f.isFile()) {
                     try {
                         out[count] = ImageIO.read(f);

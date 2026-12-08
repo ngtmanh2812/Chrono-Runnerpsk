@@ -29,10 +29,7 @@ import chronorunner.entity.character.CharacterFactory;
 import chronorunner.gfx.Art;
 
 /**
- * Clean avatar-tile character select screen (MOBA / fighting-game roster style).
- * 1P Solo & 2P Co-op show the 3 core heroes in a centered 1x3 row.
- * 1v1 PvP unlocks a balanced 2x5 avatar grid (10 fighters: 3 core anime avatars +
- * Son Goku, Vegeta, IShowSpeed, Asuna Yuuki, Frieza, Luffy, and Naruto).
+ * Shared avatar grid for solo, co-op and PvP.
  */
 public class CharacterSelectScreen extends Screen {
 
@@ -49,14 +46,14 @@ public class CharacterSelectScreen extends Screen {
     private static final Color TEXT_WHITE = new Color(248, 250, 255);
     private static final Color TEXT_DIM = new Color(162, 170, 188);
     private static final Color TEXT_SHADOW = new Color(8, 9, 14, 235);
+    private static final int ROSTER_SIZE = CharacterFactory.NAMES.length;
+    private static final int GRID_COLS = 5;
 
     private final BufferedImage backdrop;
-    private final BufferedImage[] standardAvatars = new BufferedImage[CharacterFactory.NAMES.length];
-    private final BufferedImage[] pvpAvatars = new BufferedImage[CharacterFactory.NAMES.length];
+    private final BufferedImage[] avatars = new BufferedImage[ROSTER_SIZE];
 
     private final Font modeFont;
     private final Font tileNameFont;
-    private final Font tileNameCompactFont;
     private final Font badgeFont;
     private final Font pickNameFont;
     private final Font pickSubFont;
@@ -72,11 +69,11 @@ public class CharacterSelectScreen extends Screen {
     public CharacterSelectScreen(Game game) {
         super(game);
         backdrop = loadImage(BACKDROP_PATH);
-        for (int i = 0; i < CharacterFactory.NAMES.length; i++) {
+        for (int i = 0; i < ROSTER_SIZE; i++) {
             String id = CharacterFactory.idOf(i);
-            standardAvatars[i] = loadImage("assets/ui/avatars/" + id + ".png");
-            BufferedImage hdPvp = loadImage("assets/ui/avatars/pvp_" + id + ".png");
-            pvpAvatars[i] = hdPvp != null ? hdPvp : standardAvatars[i];
+            BufferedImage portrait = loadStoryPortrait(id);
+            if (portrait == null) portrait = loadImage("assets/ui/avatars/pvp_" + id + ".png");
+            avatars[i] = portrait != null ? portrait : loadImage("assets/ui/avatars/" + id + ".png");
         }
 
         Font displayBase = loadFont(DISPLAY_FONT_PATH, Font.SANS_SERIF, Font.BOLD | Font.ITALIC);
@@ -85,8 +82,7 @@ public class CharacterSelectScreen extends Screen {
         Font uiBase = loadFont(UI_FONT_PATH, Font.SANS_SERIF, Font.PLAIN);
 
         modeFont = titleBase.deriveFont(Font.BOLD, 12.5f);
-        tileNameFont = boldBase.deriveFont(Font.BOLD, 14.5f);
-        tileNameCompactFont = boldBase.deriveFont(Font.BOLD, 12.5f);
+        tileNameFont = boldBase.deriveFont(Font.BOLD, 12.5f);
         badgeFont = titleBase.deriveFont(Font.BOLD, 11.5f);
         pickNameFont = displayBase.deriveFont(Font.BOLD | Font.ITALIC, 24f);
         pickSubFont = uiBase.deriveFont(Font.PLAIN, 13f);
@@ -94,6 +90,20 @@ public class CharacterSelectScreen extends Screen {
         ctaFont = displayBase.deriveFont(Font.BOLD | Font.ITALIC, 20f);
         keyFont = boldBase.deriveFont(Font.BOLD, 12f);
         hintFont = uiBase.deriveFont(Font.PLAIN, 13f);
+    }
+
+    private BufferedImage loadStoryPortrait(String id) {
+        // Face and shoulders within each 1376 x 768 story profile.
+        Rectangle crop = switch (id) {
+            case "phan_si_kien" -> new Rectangle(805, 10, 570, 510);
+            case "ronaldo" -> new Rectangle(853, 24, 420, 380);
+            case "do_mixi" -> new Rectangle(835, 12, 535, 485);
+            default -> null;
+        };
+        if (crop == null) return null;
+        BufferedImage profile = loadImage("assets/ui/story/" + id + ".png");
+        if (profile == null || profile.getWidth() != 1376 || profile.getHeight() != 768) return null;
+        return profile.getSubimage(crop.x, crop.y, crop.width, crop.height);
     }
 
     private BufferedImage loadImage(String path) {
@@ -118,59 +128,38 @@ public class CharacterSelectScreen extends Screen {
         return new Font(fallbackFamily, fallbackStyle, 14);
     }
 
-    private int rosterSize(GameSession session) {
-        return CharacterFactory.rosterCount(session.isPvp());
-    }
-
-    private int gridCols(int count) {
-        return count > 8 ? 5 : count;
-    }
-
     @Override
     public void onEnter() {
         GameSession session = game.getSession();
-        int count = rosterSize(session);
-        cursor[0] = Math.max(0, Math.min(count - 1, session.characterIndex[0]));
-        cursor[1] = Math.max(0, Math.min(count - 1, session.characterIndex[1]));
+        cursor[0] = Math.max(0, Math.min(ROSTER_SIZE - 1, session.characterIndex[0]));
+        cursor[1] = Math.max(0, Math.min(ROSTER_SIZE - 1, session.characterIndex[1]));
         if (session.isPvp()) {
             if (cursor[0] == 0 && cursor[1] == 2) {
                 cursor[0] = 8; // Luffy
                 cursor[1] = 9; // Naruto
             }
         } else if (session.playerCount == 2 && cursor[0] == cursor[1]) {
-            cursor[1] = (cursor[0] + 1) % count;
+            cursor[1] = (cursor[0] + 1) % ROSTER_SIZE;
         }
         locked[0] = false;
         locked[1] = false;
         animTime = 0;
     }
 
-    private void cycle(int player, int delta, int count) {
-        cursor[player] = (cursor[player] + delta + count) % count;
+    private void cycle(int player, int delta) {
+        cursor[player] = Math.floorMod(cursor[player] + delta, ROSTER_SIZE);
     }
 
-    private Rectangle tileBounds(int index, int count) {
-        if (count > 8) {
-            // Balanced 2x5 MOBA avatar grid (10 fighters): 5*164 + 4*18 = 892px centered!
-            int cols = 5;
-            int tileW = 164;
-            int tileH = 148;
-            int gapX = 18;
-            int gapY = 14;
-            int totalW = cols * tileW + (cols - 1) * gapX;
-            int startX = (Game.WIDTH - totalW) / 2;
-            int startY = 156;
-            int row = index / cols;
-            int col = index % cols;
-            return new Rectangle(startX + col * (tileW + gapX), startY + row * (tileH + gapY), tileW, tileH);
-        }
-        int tileW = 210;
-        int tileH = 250;
-        int gap = 46;
-        int y = 196;
-        int totalW = count * tileW + (count - 1) * gap;
+    private Rectangle tileBounds(int index) {
+        int tileW = 164;
+        int tileH = 148;
+        int gapX = 18;
+        int gapY = 14;
+        int totalW = GRID_COLS * tileW + (GRID_COLS - 1) * gapX;
         int startX = (Game.WIDTH - totalW) / 2;
-        return new Rectangle(startX + index * (tileW + gap), y, tileW, tileH);
+        int row = index / GRID_COLS;
+        int col = index % GRID_COLS;
+        return new Rectangle(startX + col * (tileW + gapX), 156 + row * (tileH + gapY), tileW, tileH);
     }
 
     @Override
@@ -178,8 +167,6 @@ public class CharacterSelectScreen extends Screen {
         animTime += dt;
         InputHandler in = game.getInput();
         GameSession session = game.getSession();
-        int count = rosterSize(session);
-        int cols = gridCols(count);
         boolean twoPlayer = session.playerCount == 2;
         boolean laptop = !session.isPvp() && game.getProgress().isP2LaptopKeys();
 
@@ -196,8 +183,8 @@ public class CharacterSelectScreen extends Screen {
 
         if (in.wasPrimaryClicked()) {
             int mx = in.clickX(), my = in.clickY();
-            for (int i = 0; i < count; i++) {
-                if (tileBounds(i, count).contains(mx, my)) {
+            for (int i = 0; i < ROSTER_SIZE; i++) {
+                if (tileBounds(i).contains(mx, my)) {
                     if (!locked[0]) {
                         cursor[0] = i;
                         locked[0] = true;
@@ -211,12 +198,10 @@ public class CharacterSelectScreen extends Screen {
         }
 
         if (!locked[0]) {
-            if (in.wasPressed(KeyEvent.VK_A)) cycle(0, -1, count);
-            if (in.wasPressed(KeyEvent.VK_D)) cycle(0, 1, count);
-            if (count > cols) {
-                if (in.wasPressed(KeyEvent.VK_W)) cycle(0, -cols, count);
-                if (in.wasPressed(KeyEvent.VK_S)) cycle(0, cols, count);
-            }
+            if (in.wasPressed(KeyEvent.VK_A)) cycle(0, -1);
+            if (in.wasPressed(KeyEvent.VK_D)) cycle(0, 1);
+            if (in.wasPressed(KeyEvent.VK_W)) cycle(0, -GRID_COLS);
+            if (in.wasPressed(KeyEvent.VK_S)) cycle(0, GRID_COLS);
             boolean p1Confirm;
             if (!twoPlayer) {
                 p1Confirm = in.wasPressed(KeyEvent.VK_J) || in.wasPressed(KeyEvent.VK_F);
@@ -240,12 +225,10 @@ public class CharacterSelectScreen extends Screen {
 
         if (twoPlayer) {
             if (!locked[1]) {
-                if (in.wasPressed(KeyEvent.VK_LEFT)) cycle(1, -1, count);
-                if (in.wasPressed(KeyEvent.VK_RIGHT)) cycle(1, 1, count);
-                if (count > cols) {
-                    if (in.wasPressed(KeyEvent.VK_UP)) cycle(1, -cols, count);
-                    if (in.wasPressed(KeyEvent.VK_DOWN)) cycle(1, cols, count);
-                }
+                if (in.wasPressed(KeyEvent.VK_LEFT)) cycle(1, -1);
+                if (in.wasPressed(KeyEvent.VK_RIGHT)) cycle(1, 1);
+                if (in.wasPressed(KeyEvent.VK_UP)) cycle(1, -GRID_COLS);
+                if (in.wasPressed(KeyEvent.VK_DOWN)) cycle(1, GRID_COLS);
                 boolean p2Confirm = laptop
                         ? (in.wasPressed(KeyEvent.VK_J) || in.wasPressed(KeyEvent.VK_NUMPAD1))
                         : (in.wasPressed(KeyEvent.VK_F) || in.wasPressed(KeyEvent.VK_NUMPAD1) || in.wasPressed(KeyEvent.VK_COMMA));
@@ -278,24 +261,21 @@ public class CharacterSelectScreen extends Screen {
         drawBackdrop(g);
 
         GameSession session = game.getSession();
-        int count = rosterSize(session);
-        boolean isPvp = session.isPvp();
-        boolean multiRow = count > 8;
 
         drawModeBanner(g, session);
 
         // Compute outer dark tray around all tiles
         int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE;
         int maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE;
-        for (int i = 0; i < count; i++) {
-            Rectangle r = tileBounds(i, count);
+        for (int i = 0; i < ROSTER_SIZE; i++) {
+            Rectangle r = tileBounds(i);
             minX = Math.min(minX, r.x);
             minY = Math.min(minY, r.y);
             maxX = Math.max(maxX, r.x + r.width);
             maxY = Math.max(maxY, r.y + r.height);
         }
-        int padX = multiRow ? 22 : 28;
-        int padY = multiRow ? 14 : 22;
+        int padX = 22;
+        int padY = 14;
         Path2D tray = chamferRect(minX - padX, minY - padY, (maxX - minX) + padX * 2, (maxY - minY) + padY * 2, 16);
         g.setColor(new Color(10, 12, 20, 202));
         g.fill(tray);
@@ -304,10 +284,10 @@ public class CharacterSelectScreen extends Screen {
         g.draw(tray);
         g.setStroke(new BasicStroke(1f));
 
-        for (int i = 0; i < count; i++) {
+        for (int i = 0; i < ROSTER_SIZE; i++) {
             boolean p1Here = cursor[0] == i;
             boolean p2Here = session.playerCount == 2 && cursor[1] == i;
-            drawAvatarTile(g, i, tileBounds(i, count), p1Here, p2Here, isPvp, multiRow);
+            drawAvatarTile(g, i, tileBounds(i), p1Here, p2Here);
         }
 
         drawSelectionStrip(g, session);
@@ -329,7 +309,7 @@ public class CharacterSelectScreen extends Screen {
         String text;
         Color accent;
         if (session.isPvp()) {
-            text = "1v1 PvP ĐỐI KHÁNG  •  10 CHIẾN BINH (GOKU, VEGETA, SPEED, ASUNA, FRIEZA, LUFFY & NARUTO)";
+            text = "1v1 PvP ĐỐI KHÁNG  •  CHỌN 2 CHIẾN BINH";
             accent = PVP_RED;
         } else if (session.isCoop()) {
             text = "2P CO-OP ĐỒNG ĐỘI  •  CHỌN 2 CHIẾN BINH  •  TAB ĐỔI PHÍM P2";
@@ -354,8 +334,7 @@ public class CharacterSelectScreen extends Screen {
         drawShadowText(g, text, (Game.WIDTH - fm.stringWidth(text)) / 2, by + 17, accent);
     }
 
-    private void drawAvatarTile(Graphics2D g, int index, Rectangle r, boolean p1Here, boolean p2Here,
-                                boolean isPvp, boolean compact) {
+    private void drawAvatarTile(Graphics2D g, int index, Rectangle r, boolean p1Here, boolean p2Here) {
         boolean selected = p1Here || p2Here;
         boolean hovered = r.contains(game.getInput().pointerX(), game.getInput().pointerY());
         int lift = selected ? -4 : (hovered ? -2 : 0);
@@ -363,7 +342,7 @@ public class CharacterSelectScreen extends Screen {
         int y = r.y + lift;
         int w = r.width;
         int h = r.height;
-        int nameBarH = compact ? 28 : 38;
+        int nameBarH = 28;
         int avatarH = h - nameBarH;
 
         Color heroCol = CharacterFactory.colorOf(index);
@@ -391,8 +370,7 @@ public class CharacterSelectScreen extends Screen {
         g.setColor(new Color(16, 19, 28, 245));
         g.fillRoundRect(x, y, w, h, 10, 10);
 
-        // Use anime PvP avatars ONLY in 1v1 PvP; keep standard avatars in 1P/2P Co-op
-        BufferedImage av = isPvp ? pvpAvatars[index] : standardAvatars[index];
+        BufferedImage av = avatars[index];
         Graphics2D ag = (Graphics2D) g.create();
         ag.clipRect(x + 3, y + 3, w - 6, avatarH - 3);
         if (av != null) {
@@ -423,7 +401,7 @@ public class CharacterSelectScreen extends Screen {
         g.fillRect(x + 3, y + avatarH, w - 6, 2);
 
         String name = CharacterFactory.nameOf(index).toUpperCase(Locale.ROOT);
-        g.setFont(compact ? tileNameCompactFont : tileNameFont);
+        g.setFont(tileNameFont);
         FontMetrics fm = g.getFontMetrics();
         int nx = x + (w - fm.stringWidth(name)) / 2;
         int ny = y + avatarH + (nameBarH - fm.getHeight()) / 2 + fm.getAscent();
@@ -448,9 +426,6 @@ public class CharacterSelectScreen extends Screen {
             g.setStroke(new BasicStroke(1f));
         }
 
-        if (isPvp && index >= 3 && !p1Here && !p2Here) {
-            drawCornerTag(g, x + w - 6, y + 6, "PvP", PVP_RED, false, false);
-        }
         if (p1Here) {
             drawCornerTag(g, x + 6, y + 6, locked[0] ? "P1 OK" : "P1", P1_COLOR, locked[0], true);
         }
@@ -586,22 +561,20 @@ public class CharacterSelectScreen extends Screen {
 
         int cy = 674;
         if (!twoPlayer) {
-            int w1 = measureKeyPrompt(g, "A / D", "Chọn");
+            int w1 = measureKeyPrompt(g, "WASD", "Chọn");
             int w2 = measureKeyPrompt(g, "J / F", "Xác nhận");
             int w3 = measureKeyPrompt(g, "K / G", "Chọn lại");
             int w4 = measureKeyPrompt(g, "ESC", "Quay lại");
             int gap = 36;
             int x = (Game.WIDTH - (w1 + w2 + w3 + w4 + gap * 3)) / 2;
-            drawKeyPrompt(g, x, cy, "A / D", "Chọn", P1_COLOR); x += w1 + gap;
+            drawKeyPrompt(g, x, cy, "WASD", "Chọn", P1_COLOR); x += w1 + gap;
             drawKeyPrompt(g, x, cy, "J / F", "Xác nhận", P1_COLOR); x += w2 + gap;
             drawKeyPrompt(g, x, cy, "K / G", "Chọn lại", TEXT_DIM); x += w3 + gap;
             drawKeyPrompt(g, x, cy, "ESC", "Quay lại", TEXT_DIM);
         } else {
             boolean laptop = !session.isPvp() && game.getProgress().isP2LaptopKeys();
-            String p1Move = session.isPvp() ? "WASD" : "A/D";
-            String p2Move = session.isPvp() ? "Mũi tên" : "Trái/Phải";
-            String p1Key = laptop ? "P1: " + p1Move + " • F khóa • G hủy" : "P1: " + p1Move + " • J khóa • K hủy";
-            String p2Key = laptop ? "P2: " + p2Move + " • J khóa • K hủy" : "P2: " + p2Move + " • F khóa • G hủy";
+            String p1Key = laptop ? "P1: WASD • F khóa • G hủy" : "P1: WASD • J khóa • K hủy";
+            String p2Key = laptop ? "P2: Mũi tên • J khóa • K hủy" : "P2: Mũi tên • F khóa • G hủy";
             if (session.isPvp()) {
                 int w1 = measureKeyPrompt(g, p1Key, "");
                 int w2 = measureKeyPrompt(g, p2Key, "");

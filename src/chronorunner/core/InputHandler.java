@@ -14,9 +14,8 @@ import java.util.Set;
  *
  * <p>Edge state is split in two: {@link #pending} collects presses coming from
  * the event thread, and {@link #frame} is the snapshot the loop consumes. A
- * press is moved from one to the other by {@link #beginFrame} and survives until
- * some update actually reads it, so a key tapped during a long frame is seen on
- * the next one instead of being dropped.
+ * press is moved from one to the other by {@link #beginFrame}, so a key tapped
+ * between updates is seen on the next simulation step.
  */
 public class InputHandler extends KeyAdapter {
     /** Separate gameplay binding; raw Enter remains an alias for menu input. */
@@ -131,6 +130,14 @@ public class InputHandler extends KeyAdapter {
             frame.clear();
             framePointerMove = false;
             frameClick = false;
+        }
+    }
+
+    /** Holds keyboard edges for the next update when hitstop skips combat input. */
+    public void deferPressedKeys() {
+        synchronized (lock) {
+            pending.addAll(frame);
+            frame.clear();
         }
     }
 
